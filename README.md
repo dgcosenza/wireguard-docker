@@ -50,8 +50,8 @@ A hardened, source-built multi-arch **WireGuard** VPN server and client containe
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 39.5 MB, arm64: 134.9 MB` |
 | Last verified build (UTC) | `2026-11-28` |
-| Published multi-arch digest | `dgcosenza/wireguard@sha256:311dbee12f54038eeb32fad310d86e572ee6a99fc6b3592f84be9eec9a8b6873` |
-| GHCR mirror | `ghcr.io/dgcosenza/wireguard@sha256:311dbee12f54038eeb32fad310d86e572ee6a99fc6b3592f84be9eec9a8b6873` |
+| Published multi-arch digest | `dgcosenza/wireguard@sha256:585352c5a3fdf2422a84e4ad308a56dbebd2f18976a846e5461cace279fec82c` |
+| GHCR mirror | `ghcr.io/dgcosenza/wireguard@sha256:585352c5a3fdf2422a84e4ad308a56dbebd2f18976a846e5461cace279fec82c` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
 <!-- versions:end -->
