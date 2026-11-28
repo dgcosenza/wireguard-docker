@@ -1,0 +1,28 @@
+services:
+  wireguard:
+    image: dgcosenza/wireguard:latest
+    container_name: wireguard
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+      - net.ipv4.ip_forward=1
+    environment:
+      TZ: "Etc/UTC"
+      SERVERURL: "vpn.example.test"
+      SERVERPORT: "51820"
+      PEERS: "laptop,phone"
+      PEERDNS: "1.1.1.1"
+      INTERNAL_SUBNET: "172.20.13.0"
+      ALLOWEDIPS: "0.0.0.0/0, ::/0"
+      LOG_CONFS: "false"
+    ports:
+      - "51820:51820/udp"
+    volumes:
+      - ./config:/config
