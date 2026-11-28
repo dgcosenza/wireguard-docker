@@ -74,6 +74,9 @@ A hardened, source-built multi-arch **WireGuard** VPN server and client containe
 
 ## Quick Start
 
+> **Volume ownership note:** `docker-compose.example.yml` defaults to a named Docker volume so non-root runtime permissions (`1000:1000`) are initialized automatically; if switching to a host bind mount, pre-create the directory owned by `1000:1000` (`mkdir -p ./data && chown 1000:1000 ./data`) before `docker compose up -d`.
+
+
 ```bash
 docker run -d --name wireguard --restart unless-stopped \
   --cap-drop ALL --cap-add NET_ADMIN --cap-add SYS_MODULE \
