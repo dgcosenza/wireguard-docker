@@ -8,6 +8,8 @@ services:
     cap_add:
       - NET_ADMIN
       - SYS_MODULE
+    security_opt:
+      - no-new-privileges:true
     devices:
       - /dev/net/tun:/dev/net/tun
     sysctls:
@@ -25,4 +27,7 @@ services:
     ports:
       - "51820:51820/udp"
     volumes:
-      - ./config:/config
+      - wireguard_config:/config
+
+volumes:
+  wireguard_config:
