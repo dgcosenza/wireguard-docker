@@ -2,13 +2,15 @@
 set -euo pipefail
 IMAGE="${1:?Usage: $0 <image-ref>}"
 CTR="wg-smoke-$$"
-TMPDIR="$(mktemp -d)"
+VOL="wg-smoke-vol-$$"
 
 cleanup() {
   docker rm -f "$CTR" >/dev/null 2>&1 || true
-  rm -rf "$TMPDIR"
+  docker volume rm -f "$VOL" >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
+
+docker volume create "$VOL" >/dev/null
 
 echo "==> Starting WireGuard container in server mode (2 named peers)"
 docker run -d --name "$CTR" \
@@ -19,7 +21,7 @@ docker run -d --name "$CTR" \
   -e SERVERPORT="51820" \
   -e PEERS="alice,bob" \
   -e LOG_CONFS="false" \
-  -v "${TMPDIR}:/config" \
+  -v "${VOL}:/config" \
   "$IMAGE" >/dev/null
 
 echo "==> Waiting for Docker HEALTHCHECK status=healthy"
@@ -36,9 +38,10 @@ fi
 echo "==> Verifying live wg0 interface and generated peer artifacts"
 docker exec "$CTR" wg show wg0 | grep -q "public key:"
 [ "$(docker exec "$CTR" wg show wg0 peers | wc -l)" -eq 2 ]
-test -s "${TMPDIR}/peer_alice/peer_alice.conf"
-test -s "${TMPDIR}/peer_alice/peer_alice.png"
-test -s "${TMPDIR}/peer_bob/peer_bob.conf"
+docker exec "$CTR" test -s /config/peer_alice/peer_alice.conf
+docker exec "$CTR" test -s /config/peer_alice/peer_alice.png
+docker exec "$CTR" test -s /config/peer_bob/peer_bob.conf
+docker exec "$CTR" test -s /config/peer_bob/peer_bob.png
 
 echo "==> Negative healthcheck test (tearing down wg0)"
 docker exec "$CTR" wg-quick down /etc/wireguard/wg0.conf >/dev/null
