@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/wireguard-docker?logo=github)](https://github.com/dgcosenza/wireguard-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/wireguard?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/wireguard)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/wireguard/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/wireguard)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/wireguard-docker/pkgs/container/wireguard)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/wireguard-docker/pkgs/container/wireguard)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/wireguard-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-GPL--2.0--only-green?logo=opensourceinitiative&logoColor=white)](https://github.com/WireGuard/wireguard-tools/blob/master/COPYING)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/wireguard-docker?logo=github)](https://github.com/dgcosenza/wireguard-docker/issues)
@@ -33,6 +33,7 @@ A hardened, source-built multi-arch **WireGuard** VPN server and client containe
 
 - **Docker Hub:** [`dgcosenza/wireguard`](https://hub.docker.com/r/dgcosenza/wireguard)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/wireguard`](https://github.com/dgcosenza/wireguard-docker/pkgs/container/wireguard) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/wireguard`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/wireguard-docker`](https://github.com/dgcosenza/wireguard-docker)
 
 ## Overview
@@ -52,6 +53,7 @@ A hardened, source-built multi-arch **WireGuard** VPN server and client containe
 | Last verified build (UTC) | `2026-11-30` |
 | Published multi-arch digest | `dgcosenza/wireguard@sha256:c536664efe264b4394220f2496c138eecd4c91968f6f358df6739d8bf03a98c6` |
 | GHCR mirror | `ghcr.io/dgcosenza/wireguard@sha256:c536664efe264b4394220f2496c138eecd4c91968f6f358df6739d8bf03a98c6` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/wireguard@sha256:c536664efe264b4394220f2496c138eecd4c91968f6f358df6739d8bf03a98c6` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
 <!-- versions:end -->
