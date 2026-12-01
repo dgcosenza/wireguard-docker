@@ -33,7 +33,7 @@ A hardened, source-built multi-arch **WireGuard** VPN server and client containe
 
 - **Docker Hub:** [`dgcosenza/wireguard`](https://hub.docker.com/r/dgcosenza/wireguard)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/wireguard`](https://github.com/dgcosenza/wireguard-docker/pkgs/container/wireguard) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/wireguard`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/wireguard`](https://gitlab.com/dgcosenza/containers/container_registry/13089937) (identical signed digest)
 - **Source Repository:** [`dgcosenza/wireguard-docker`](https://github.com/dgcosenza/wireguard-docker)
 
 ## Overview
@@ -59,6 +59,8 @@ A hardened, source-built multi-arch **WireGuard** VPN server and client containe
 <!-- versions:end -->
 
 ## Supported Tags
+
+Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/wireguard`), **GHCR** (`ghcr.io/dgcosenza/wireguard`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/wireguard`).
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -131,6 +133,8 @@ cosign verify \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   ghcr.io/dgcosenza/wireguard:latest
 
+# Identical signed digests are also verifiable on Docker Hub (dgcosenza/wireguard:latest) and GitLab (registry.gitlab.com/dgcosenza/containers/wireguard:latest)
+
 gh attestation verify oci://ghcr.io/dgcosenza/wireguard:latest --owner dgcosenza
 ```
 
@@ -150,7 +154,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/wireguard:local .
 
 ## Update Policy
 
-[`.github/workflows/daily.yml`](https://github.com/dgcosenza/wireguard-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:19 UTC** with `--no-cache`: resolves latest `WireGuard/wireguard-tools` tag, Go toolchain, and `debian:13.8-slim` digest; runs live `wg0` smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`; publishes identical Cosign-signed SLSA L3 digests to Docker Hub and GHCR (plus optional secondary OCI mirrors); syncs docs & Hub overview; and manages a single `ci-failure` issue.
+[`.github/workflows/daily.yml`](https://github.com/dgcosenza/wireguard-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:19 UTC** with `--no-cache`: resolves latest `WireGuard/wireguard-tools` tag, Go toolchain, and `debian:13.8-slim` digest; runs live `wg0` smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`; publishes identical Cosign-signed SLSA L3 digests to Docker Hub, GHCR, and GitLab Container Registry; syncs docs & Hub overview; and manages a single `ci-failure` issue.
 
 ## Design Decisions
 
