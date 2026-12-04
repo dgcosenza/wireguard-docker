@@ -11,8 +11,8 @@
     "linux/arm64"
   ],
   "sizes_mb": {
-    "amd64": "39.5",
-    "arm64": "134.9"
+    "amd64": "38.9",
+    "arm64": "130.0"
   },
   "signed": true,
   "slsa_provenance": true,
@@ -25,9 +25,9 @@
   "base_digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
   "debian_version": "13.8",
   "build_date": "2026-12-04",
-  "built_at_utc": "2026-12-04T04:15:42Z",
-  "image_digest": "dgcosenza/wireguard@sha256:7759a6c9ecfb0733d06694e5382e6dc4fb566954aafacb750eb47082a7cd81b3",
-  "ghcr_digest": "ghcr.io/dgcosenza/wireguard@sha256:7759a6c9ecfb0733d06694e5382e6dc4fb566954aafacb750eb47082a7cd81b3",
+  "built_at_utc": "2026-12-04T14:26:30Z",
+  "image_digest": "dgcosenza/wireguard@sha256:ccd1621e3fdb0a8a3376b88621201ad3b3de89c79acfc13960856949764b739e",
+  "ghcr_digest": "ghcr.io/dgcosenza/wireguard@sha256:ccd1621e3fdb0a8a3376b88621201ad3b3de89c79acfc13960856949764b739e",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",
