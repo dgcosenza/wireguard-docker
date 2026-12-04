@@ -16,7 +16,7 @@ WORKDIR /src
 RUN git clone --depth 1 https://github.com/WireGuard/wireguard-go.git . \
     && git fetch --depth 1 origin "${WG_GO_COMMIT}" \
     && git checkout --detach "${WG_GO_COMMIT}" \
-    && go get golang.org/x/crypto@latest golang.org/x/net@latest golang.org/x/sys@latest \
+    && go get golang.org/x/crypto@v0.59.1-0.20261202032733-168022f7de66 golang.org/x/net@v0.63.1-0.20261130221642-b0d03812f6bf golang.org/x/sys@v0.50.1-0.20261202160119-705e4ffdf943 \
     && go mod tidy \
     && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/wireguard-go .
 
