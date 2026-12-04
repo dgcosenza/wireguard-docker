@@ -37,7 +37,7 @@ RUN apt-get update \
     && strip /out/usr/bin/wg
 
 # ---- Stage 3: hardened Debian 13 runtime ----
-FROM ${DEBIAN_BASE} AS runtime
+FROM ${DEBIAN_BASE} AS runtime-root
 
 ARG WG_TOOLS_VERSION
 ARG WG_GO_COMMIT
@@ -46,20 +46,6 @@ ARG BUILD_DATE=unknown
 ARG IMAGE_REVISION=""
 ARG IMAGE_SOURCE="https://github.com/dgcosenza/wireguard-docker"
 ARG DEBIAN_FRONTEND=noninteractive
-
-LABEL org.opencontainers.image.title="WireGuard VPN (Debian 13)" \
-      org.opencontainers.image.description="Hardened, source-built multi-arch WireGuard VPN server/client image on Debian 13 (trixie-slim) with wireguard-go fallback, maintained by Daniel G. Cosenza from FNX Labs." \
-      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/wireguard" \
-      org.opencontainers.image.source="${IMAGE_SOURCE}" \
-      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
-      org.opencontainers.image.version="${WG_TOOLS_VERSION}" \
-      org.opencontainers.image.revision="${IMAGE_REVISION}" \
-      org.opencontainers.image.created="${BUILD_DATE}" \
-      org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
-      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
-      io.github.dgcosenza.wireguard.tools_version="${WG_TOOLS_VERSION}" \
-      io.github.dgcosenza.wireguard.go_commit="${WG_GO_COMMIT}"
 
 RUN apt-get update \
     && apt-get -y upgrade \
@@ -85,6 +71,21 @@ COPY --from=go-builder /out/wireguard-go /usr/local/bin/wireguard-go
 COPY --chmod=0755 scripts/entrypoint.sh /usr/local/bin/wireguard-entrypoint
 COPY --chmod=0755 scripts/healthcheck.sh /usr/local/bin/wireguard-healthcheck
 
+# ---- Final stage: flattened rootfs (zero base-upgrade waste in Dive) ----
+FROM scratch AS runtime
+
+ARG WG_TOOLS_VERSION
+ARG WG_GO_COMMIT
+ARG GO_VERSION
+ARG BUILD_DATE=unknown
+ARG IMAGE_REVISION=""
+ARG IMAGE_SOURCE="https://github.com/dgcosenza/wireguard-docker"
+
+# hadolint ignore=DL3067
+COPY --from=runtime-root / /
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
 ENV TZ=Etc/UTC \
     SERVERURL="" \
     SERVERPORT="51820" \
@@ -102,3 +103,17 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
     CMD ["/usr/local/bin/wireguard-healthcheck"]
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/wireguard-entrypoint"]
+
+LABEL org.opencontainers.image.title="WireGuard VPN (Debian 13)" \
+      org.opencontainers.image.description="Hardened, source-built multi-arch WireGuard VPN server/client image on Debian 13 (trixie-slim) with wireguard-go fallback, maintained by Daniel G. Cosenza from FNX Labs." \
+      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/wireguard" \
+      org.opencontainers.image.source="${IMAGE_SOURCE}" \
+      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
+      org.opencontainers.image.version="${WG_TOOLS_VERSION}" \
+      org.opencontainers.image.revision="${IMAGE_REVISION}" \
+      org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
+      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
+      io.github.dgcosenza.wireguard.tools_version="${WG_TOOLS_VERSION}" \
+      io.github.dgcosenza.wireguard.go_commit="${WG_GO_COMMIT}"
