@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1.7
 
-ARG GO_BASE=golang:1.27.4-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28
+ARG GO_BASE=golang:1.27.5-trixie@sha256:523e75d7317f946a01ec5c2be132f9b54a7440a23c82cc1c05410652921e8001
 ARG DEBIAN_BASE=debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 ARG WG_TOOLS_VERSION=1.0.20260223
 ARG WG_GO_COMMIT=b3bc704ef0ee21a36298601a9e1e5ff90377ac52
-ARG GO_VERSION=1.27.4
+ARG GO_VERSION=1.27.5
 
 # ---- Stage 1: build wireguard-go userspace fallback from source with patched Go modules ----
 FROM ${GO_BASE} AS go-builder
@@ -16,7 +16,7 @@ WORKDIR /src
 RUN git clone --depth 1 https://github.com/WireGuard/wireguard-go.git . \
     && git fetch --depth 1 origin "${WG_GO_COMMIT}" \
     && git checkout --detach "${WG_GO_COMMIT}" \
-    && go get golang.org/x/crypto@v0.59.1-0.20261202032733-168022f7de66 golang.org/x/net@v0.63.1-0.20261130221642-b0d03812f6bf golang.org/x/sys@v0.50.1-0.20261202160119-705e4ffdf943 \
+    && go get golang.org/x/crypto@v0.59.1-0.20261202032733-168022f7de66 golang.org/x/net@v0.64.0 golang.org/x/sys@v0.50.1-0.20261202160119-705e4ffdf943 \
     && go mod tidy \
     && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/wireguard-go .
 
