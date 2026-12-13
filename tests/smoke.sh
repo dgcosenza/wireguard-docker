@@ -36,7 +36,7 @@ if [ "$(docker inspect -f '{{.State.Health.Status}}' "$CTR")" != "healthy" ]; th
 fi
 
 echo "==> Verifying live wg0 interface and generated peer artifacts"
-docker exec "$CTR" wg show wg0 | grep -q "public key:"
+docker exec "$CTR" wg show wg0 | grep "public key:" >/dev/null
 [ "$(docker exec "$CTR" wg show wg0 peers | wc -l)" -eq 2 ]
 docker exec "$CTR" test -s /config/peer_alice/peer_alice.conf
 docker exec "$CTR" test -s /config/peer_alice/peer_alice.png
