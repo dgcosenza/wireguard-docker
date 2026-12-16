@@ -5,6 +5,17 @@ Maintainer: **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [1.0.20260223] — 2026-12-16
+
+### Automated Daily Build
+- Verified components: wireguard-tools `1.0.20260223`, Go toolchain `1.27.5`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (12 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/wireguard@sha256:1eb7f4ac6450a47235ed678e8d1e8394e567f71347c4cf7ad2e2fc562dd98aa5` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [1.0.20260223] — 2026-12-14
 
 ### Automated Daily Build

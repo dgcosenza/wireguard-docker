@@ -50,12 +50,12 @@ A hardened, source-built multi-arch **WireGuard** VPN server and client containe
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 38.9 MB, arm64: 130.1 MB` |
-| Last verified build (UTC) | `2026-12-14` |
-| Published multi-arch digest | `dgcosenza/wireguard@sha256:752a63186ec1b34afad9531be9fd5e04ab37e910b169db30b5b5c8abfb8c6995` |
-| GHCR mirror | `ghcr.io/dgcosenza/wireguard@sha256:752a63186ec1b34afad9531be9fd5e04ab37e910b169db30b5b5c8abfb8c6995` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/wireguard@sha256:752a63186ec1b34afad9531be9fd5e04ab37e910b169db30b5b5c8abfb8c6995` |
+| Last verified build (UTC) | `2026-12-16` |
+| Published multi-arch digest | `dgcosenza/wireguard@sha256:1eb7f4ac6450a47235ed678e8d1e8394e567f71347c4cf7ad2e2fc562dd98aa5` |
+| GHCR mirror | `ghcr.io/dgcosenza/wireguard@sha256:1eb7f4ac6450a47235ed678e8d1e8394e567f71347c4cf7ad2e2fc562dd98aa5` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/wireguard@sha256:1eb7f4ac6450a47235ed678e8d1e8394e567f71347c4cf7ad2e2fc562dd98aa5` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (11 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (12 upstream-unfixed) |
 <!-- versions:end -->
 
 ## Supported Tags
