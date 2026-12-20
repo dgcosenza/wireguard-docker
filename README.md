@@ -29,6 +29,7 @@
 [![Upstream License](https://img.shields.io/badge/upstream-GPL--2.0--only-green?logo=opensourceinitiative&logoColor=white)](https://github.com/WireGuard/wireguard-tools/blob/master/COPYING)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/wireguard-docker?logo=github)](https://github.com/dgcosenza/wireguard-docker/issues)
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
+[![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
 A hardened, source-built multi-arch **WireGuard** VPN server and client container on **Debian 13 (`trixie-slim`)**, combining official `WireGuard/wireguard-tools` and a Go-patched `WireGuard/wireguard-go` userspace fallback — maintained by **Daniel G. Cosenza from FNX Labs**.
 
@@ -70,6 +71,8 @@ Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/
 | `<version>-<YYYYMMDD>` | **Immutable** | Date-stamped daily security rebuild. |
 | `sha-<short>` | **Immutable** | Git commit tag from this repository. |
 
+
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 ## Supported Architectures
 
 | Architecture | Status | Verification |
