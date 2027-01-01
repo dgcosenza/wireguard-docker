@@ -1,1 +1,1 @@
-Hardened source-built WireGuard VPN (tools + wireguard-go) on Debian 13, multi-arch, 0 fixable CVEs.
+WireGuard VPN server & client (tools + wireguard-go fallback). Hardened Debian 13, 0 fixable CVEs.
