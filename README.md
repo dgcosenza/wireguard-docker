@@ -1,4 +1,4 @@
-# WireGuard — Hardened Debian 13 (trixie-slim) VPN Server & Client
+# WireGuard - Hardened Debian 13 (trixie-slim) VPN Server & Client
 
 [![Daily CI](https://github.com/dgcosenza/wireguard-docker/actions/workflows/daily.yml/badge.svg)](https://github.com/dgcosenza/wireguard-docker/actions/workflows/daily.yml)
 [![OpenSSF Scorecard Workflow](https://github.com/dgcosenza/wireguard-docker/actions/workflows/scorecard.yml/badge.svg)](https://github.com/dgcosenza/wireguard-docker/actions/workflows/scorecard.yml)
@@ -31,7 +31,9 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
-A hardened, source-built multi-arch **WireGuard** VPN server and client container on **Debian 13 (`trixie-slim`)**, combining official `WireGuard/wireguard-tools` and a Go-patched `WireGuard/wireguard-go` userspace fallback — maintained by **Daniel G. Cosenza from FNX Labs**.
+> **What it is for (Networking, DNS & VPN):** Fast, modern kernel/userspace WireGuard VPN server and client container (wireguard-tools + wireguard-go fallback) for encrypted site-to-site and remote access tunnels.
+
+A hardened, source-built multi-arch **WireGuard** VPN server and client container on **Debian 13 (`trixie-slim`)**, combining official `WireGuard/wireguard-tools` and a Go-patched `WireGuard/wireguard-go` userspace fallback - maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/wireguard`](https://hub.docker.com/r/dgcosenza/wireguard)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/wireguard`](https://github.com/dgcosenza/wireguard-docker/pkgs/container/wireguard) (identical signed multi-arch digest)
@@ -71,8 +73,7 @@ Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/
 | `<version>-<YYYYMMDD>` | **Immutable** | Date-stamped daily security rebuild. |
 | `sha-<short>` | **Immutable** | Git commit tag from this repository. |
 
-
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 ## Supported Architectures
 
 | Architecture | Status | Verification |
@@ -83,7 +84,6 @@ Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/
 ## Quick Start
 
 > **Volume ownership note:** `docker-compose.example.yml` defaults to a named Docker volume so non-root runtime permissions (`1000:1000`) are initialized automatically; if switching to a host bind mount, pre-create the directory owned by `1000:1000` (`mkdir -p ./data && chown 1000:1000 ./data`) before `docker compose up -d`.
-
 
 ```bash
 docker run -d --name wireguard --restart unless-stopped \
@@ -127,7 +127,7 @@ Probes `wg show <iface> public-key` for every configured WireGuard interface. Te
 ## Upgrade / Migration from `linuxserver/wireguard`
 
 1. Back up `/config` (`wg_confs/`, `server/`, `peer_*/`).
-2. Switch the image to `dgcosenza/wireguard@sha256:<digest>` keeping existing `/config` mounted — existing `/config/wg_confs/wg0.conf` is preserved and brought up automatically.
+2. Switch the image to `dgcosenza/wireguard@sha256:<digest>` keeping existing `/config` mounted - existing `/config/wg_confs/wg0.conf` is preserved and brought up automatically.
 
 ## Supply-Chain Verification
 
@@ -167,7 +167,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/wireguard:local .
 
 ## License
 
-- **Packaging, scripts, workflows, and documentation (`packaging: MIT`):** [MIT License](https://github.com/dgcosenza/wireguard-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**.
+- **Packaging, scripts, workflows, and documentation (`packaging: MIT`):** [MIT License](https://github.com/dgcosenza/wireguard-docker/blob/main/LICENSE) - copyright **Daniel G. Cosenza from FNX Labs**.
 - **Upstream `WireGuard/wireguard-tools` (`upstream: GPL-2.0-only`):** [GPL-2.0](https://github.com/WireGuard/wireguard-tools/blob/master/COPYING). `WireGuard/wireguard-go` is MIT. See [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/wireguard-docker/blob/main/THIRD-PARTY-NOTICES.md).
 
 ## Credits
